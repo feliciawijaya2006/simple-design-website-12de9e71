@@ -27,12 +27,6 @@ const PACKAGE_FEATURES: Record<PackageId, string[]> = {
   fleksibel: ["10 porsi dipakai di tanggal pilihan Anda", "Bisa pesan lebih dari 1 porsi per hari", "Batal sebelum 20:00 H-1, kuota kembali"],
 };
 
-const TESTIMONIALS = [
-  { name: "Nadia Putri", role: "Karyawan · Jakarta Selatan", quote: "Enak banget karena kalau mendadak dinas luar kota tinggal klik Libur sebelum jam 8 malam, kuota tidak hangus." },
-  { name: "Raka Pratama", role: "Wiraswasta · Jakarta Pusat", quote: "Kuota Fleksibel cocok buat tim kecil di kantor. Kadang pesan 3 porsi sekaligus untuk rapat siang." },
-  { name: "Sinta Dewi", role: "Ibu Rumah Tangga · Jakarta Barat", quote: "Informasi alergennya jelas, jadi saya tenang memilih menu untuk keluarga tanpa khawatir udang atau kacang." },
-];
-
 const FAQS = [
   { q: "Kapan batas waktu mengubah jadwal libur atau kuota fleksibel?", a: "Perubahan jadwal libur maupun pemesanan/pembatalan Kuota Fleksibel bisa dilakukan langsung di Portal Saya paling lambat pukul 20.00 WIB sehari sebelumnya (H-1)." },
   { q: "Apakah libur makan mengurangi jatah porsi paket harian?", a: "Tidak. Untuk Paket 5 Hari dan Paket 20 Hari, hari libur yang Anda tandai sebelum batas waktu tidak mengurangi sisa kuota." },
@@ -46,14 +40,14 @@ function Index() {
   const ratingMap = summarizeRatings(ratings);
 
   return <div>
-    <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-12 md:grid-cols-12 md:py-20">
+    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 md:grid-cols-12 md:gap-12 md:py-16">
       <div className="md:col-span-6">
-        <span className="inline-block rounded-full bg-accent px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-accent-foreground">Katering Rantangan Jakarta · Senin–Jumat</span>
-        <h1 className="mt-5 text-4xl font-bold leading-[1.08] md:text-6xl">Makan siang teratur, <span className="text-primary">tanpa ribet</span> pesan tiap hari.</h1>
+        <span className="inline-block rounded-md bg-primary-soft px-3 py-2 text-xs font-semibold text-accent-foreground">Katering rantangan Jakarta · Senin–Jumat</span>
+        <h1 className="mt-5 max-w-xl text-4xl font-bold leading-tight md:text-5xl">Makan siang rumahan, <span className="text-primary">lebih praktis</span> setiap hari.</h1>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">Masakan rumahan segar diantar hangat ke kantor dan rumah di seluruh Jakarta. Atur hari libur atau pilih tanggal Kuota Fleksibel langsung dari Portal Saya.</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/pesan" className="btn-primary">Pesan Langganan</Link>
-          <Link to="/menu" className="btn-outline">Lihat Menu & Gizi</Link>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link to="/pesan" className="btn-primary w-full sm:w-auto">Pilih paket langganan</Link>
+          <Link to="/menu" className="btn-outline w-full sm:w-auto">Lihat menu minggu ini</Link>
         </div>
         <div className="mt-8 grid grid-cols-3 gap-4 border-t pt-6">
           <div><p className="font-display text-2xl font-bold text-foreground">5 Wilayah</p><p className="text-xs text-muted-foreground">Seluruh DKI Jakarta</p></div>
@@ -62,7 +56,7 @@ function Index() {
         </div>
       </div>
       <div className="md:col-span-6">
-        <img src={hero} width={1600} height={1104} alt="Rantang berisi nasi, ayam bakar, sayur, sambal dan tempe" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-border" />
+        <img src={hero} width={1600} height={1104} alt="Rantang berisi nasi, lauk rumahan, sayur, dan sambal" className="aspect-[4/3] w-full rounded-xl object-cover ring-1 ring-border" />
       </div>
     </section>
 
@@ -79,7 +73,7 @@ function Index() {
           {menus.map((m) => {
             const summary = ratingMap[m.day];
             return (
-              <Link key={m.day} to="/menu" className="group overflow-hidden rounded-2xl border bg-background transition hover:-translate-y-0.5 hover:shadow-lg">
+              <Link key={m.day} to="/menu" className="group overflow-hidden rounded-lg border bg-background transition hover:-translate-y-0.5 hover:border-muted-foreground">
                 <div className="aspect-[4/3] overflow-hidden bg-muted">
                   <img src={getMenuPhoto(m.day)} alt={m.title} className="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
                 </div>
@@ -103,11 +97,11 @@ function Index() {
     </section>
 
     <section className="mx-auto max-w-6xl px-4 py-16">
-      <h2 className="text-3xl font-bold md:text-4xl">Kenapa berlangganan di RantangKu?</h2>
+          <h2 className="text-3xl font-bold md:text-4xl">Cara makan siang jadi lebih praktis</h2>
       <div className="mt-8 grid gap-5 md:grid-cols-3">
         {[
           [UtensilsCrossed, "1. Pilih paket sesuai ritme", "Mulai dari 5 hari untuk coba, 20 hari paling hemat, atau Kuota Fleksibel untuk tanggal pilihan sendiri."],
-          [ShieldCheck, "2. Verifikasi & nota transparan", "Setiap pesanan punya kode unik, instruksi transfer jelas, dan nota pesanan yang bisa dicetak kapan saja."],
+          [ShieldCheck, "2. Pesanan tercatat rapi", "Cek status pesanan, instruksi pembayaran, dan riwayat pengiriman kembali dari Portal Saya."],
           [CalendarCheck, "3. Kendali penuh di Portal Saya", "Tandai libur makan tanpa hangus kuota, atau jadwalkan beberapa porsi sekaligus sebelum jam 20.00 H-1."],
         ].map(([Icon, title, desc]) => {
           const I = Icon as typeof UtensilsCrossed;
@@ -146,26 +140,29 @@ function Index() {
       </div>
     </section>
 
-    <section className="mx-auto max-w-6xl px-4 py-16">
-      <div className="grid gap-10 lg:grid-cols-12">
+    <section className="border-y bg-card py-16">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <h2 className="text-3xl font-bold">Jangkauan & kata pelanggan</h2>
-          <p className="mt-2 text-muted-foreground">Dipercaya pekerja kantoran dan keluarga di seluruh wilayah Jakarta.</p>
+          <h2 className="text-3xl font-bold">Katering harian untuk Jakarta</h2>
+          <p className="mt-2 text-muted-foreground">Pilih langganan yang sesuai dengan rutinitas rumah atau kantor Anda.</p>
           <div className="mt-5 flex flex-wrap gap-2">
             {AREAS.map((area) => <span key={area} className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-xs font-semibold"><MapPin className="size-3.5 text-primary" />{area}</span>)}
           </div>
           <div className="mt-5 flex items-center gap-2 text-sm text-muted-foreground"><Clock className="size-4 text-primary" /><span>Pengiriman rutin Senin–Jumat, 10.30–12.00 WIB</span></div>
         </div>
         <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
-          {TESTIMONIALS.map((t) => (
-            <div key={t.name} className="card-box flex flex-col justify-between">
-              <p className="text-sm leading-relaxed text-foreground">“{t.quote}”</p>
-              <div className="mt-4 border-t pt-3">
-                <p className="text-sm font-semibold">{t.name}</p>
-                <p className="text-xs text-muted-foreground">{t.role}</p>
-              </div>
-            </div>
-          ))}
+          {[
+            [Clock, "Jadwal jelas", "Pesan dan ubah jadwal sebelum pukul 20.00 WIB sehari sebelumnya."],
+            [ShieldCheck, "Info menu terbuka", "Cek foto, kalori, alergen, dan rating sebelum memilih menu."],
+            [CalendarCheck, "Atur dari akun", "Jadwalkan porsi fleksibel atau tandai hari libur dari Portal Saya."],
+          ].map(([Icon, title, description]) => {
+            const I = Icon as typeof Clock;
+            return <div key={title as string} className="border-l-2 border-primary pl-4">
+              <I className="size-5 text-primary" />
+              <h3 className="mt-3 font-semibold">{title as string}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{description as string}</p>
+            </div>;
+          })}
         </div>
       </div>
     </section>

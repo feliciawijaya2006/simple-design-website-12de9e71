@@ -189,8 +189,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <a href="#main-content" className="skip-link">Lewati ke konten utama</a>
       <SiteHeader user={user} admin={admin} onSignOut={signOut} signingOut={signingOut} />
-      <main className="min-h-[70vh]"><Outlet /></main>
+      <main id="main-content" className="min-h-[70vh]"><Outlet /></main>
       <footer className="mt-20 border-t bg-card">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
           <div className="md:col-span-2">
@@ -215,7 +216,7 @@ function RootComponent() {
         </div>
         <div className="border-t py-4 text-center text-xs text-muted-foreground">© 2026 RantangKu · Katering Rantangan Harian Jakarta</div>
       </footer>
-      {!admin && <a href={`https://wa.me/${ADMIN_WA}`} target="_blank" rel="noreferrer" className="btn-primary no-print fixed bottom-5 right-5 z-50 shadow-lg">Tanya via WA</a>}
+      {!admin && <a href={`https://wa.me/${ADMIN_WA}`} target="_blank" rel="noreferrer" aria-label="Tanya melalui WhatsApp" className="btn-primary no-print fixed bottom-4 right-4 z-50 shadow-md sm:bottom-5 sm:right-5">Tanya via WhatsApp</a>}
     </QueryClientProvider>
   );
 }
