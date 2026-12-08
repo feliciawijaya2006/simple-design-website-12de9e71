@@ -31,14 +31,20 @@ function SiteHeader({ user, admin, onSignOut, signingOut }: { user: User | null;
     ...(user ? [{ to: "/portal", label: "Portal Saya" } as const] : []),
   ] as const;
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <Link to={admin ? "/admin" : "/"} className="flex items-center gap-2 font-display text-2xl font-bold text-primary">RantangKu {admin && <ShieldCheck className="size-5" aria-label="Admin" />}</Link>
-        <nav aria-label={admin ? "Navigasi admin" : "Navigasi pelanggan"} className="flex flex-wrap items-center gap-1 text-sm font-medium">
+    <header className="sticky top-0 z-40 border-b bg-card">
+      <div className="mx-auto max-w-6xl px-4">
+        <div className="flex min-h-16 items-center justify-between gap-3">
+          <Link to={admin ? "/admin" : "/"} className="flex shrink-0 items-center gap-2 font-display text-xl font-bold text-primary sm:text-2xl">
+            <span>RantangKu</span>{admin && <ShieldCheck className="size-5" aria-label="Admin" />}
+          </Link>
+          {user ? <Button variant="outline" disabled={signingOut} onClick={onSignOut} className="shrink-0"><LogOut />{signingOut ? "Keluar…" : "Keluar"}</Button> : <Button asChild className="shrink-0"><Link to="/auth" search={{}}>Masuk</Link></Button>}
+        </div>
+        <nav aria-label={admin ? "Navigasi admin" : "Navigasi pelanggan"} className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4 pb-2 md:mx-0 md:gap-2 md:pb-3">
           {links.map((l) => (
-            <Button key={l.to} asChild variant="ghost"><Link to={l.to} activeProps={{ className: "bg-accent text-accent-foreground" }}>{l.label}</Link></Button>
+            <Button key={l.to} asChild variant="ghost" className="min-h-11 shrink-0 px-3">
+              <Link to={l.to} activeProps={{ className: "bg-primary-soft text-accent-foreground" }}>{l.label}</Link>
+            </Button>
           ))}
-          {user ? <Button variant="outline" disabled={signingOut} onClick={onSignOut}><LogOut />{signingOut ? "Keluar…" : "Keluar"}</Button> : <Button asChild><Link to="/auth" search={{}}>Masuk / Daftar</Link></Button>}
         </nav>
       </div>
     </header>
@@ -50,16 +56,16 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Halaman tidak ditemukan</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          Halaman yang Anda cari tidak tersedia atau sudah dipindahkan.
         </p>
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="btn-primary"
           >
-            Go home
+            Kembali ke beranda
           </Link>
         </div>
       </div>
@@ -81,7 +87,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           This page didn't load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Halaman ini belum dapat dibuka. Coba muat ulang atau kembali ke beranda.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -89,15 +95,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="btn-primary"
           >
-            Try again
+            Coba lagi
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="btn-outline"
           >
-            Go home
+            Kembali ke beranda
           </a>
         </div>
       </div>
@@ -117,7 +123,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" },
       {
         rel: "stylesheet",
         href: appCss,
