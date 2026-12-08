@@ -110,7 +110,7 @@ function MenuPage() {
 }
 
 function MenuCard({ menu, isToday, summary, dayRatings, userId, open, onToggle }: {
-  menu: Menu; isToday: boolean; summary?: { avg: number; count: number }; dayRatings: MenuRating[]; userId: string | null; open: boolean; onToggle: () => void;
+  menu: Menu; isToday: boolean; summary: { avg: number; count: number } | undefined; dayRatings: MenuRating[]; userId: string | null; open: boolean; onToggle: () => void;
 }) {
   const mine = userId ? dayRatings.find((r) => r.userId === userId) : undefined;
   const [stars, setStars] = useState(mine?.rating ?? 5);
